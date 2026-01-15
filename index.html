@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>División de Cuentas del Chiz 🧀</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ios-container">
+    <div class="ios-header fade-in" id="mainHeader">
+            <h1 class="ios-title-1 mb-2" id="headerTitle">
+                División de Cuentas del Chiz 🧀
+            </h1>
+            <p class="ios-subtitle-1 text-gray-600" id="headerSubtitle">
+                Calculadora de Gastos Compartidos
+            </p>
+        </div>
+
+        <!-- Errores de validación -->
+        <div id="errorContainer" class="ios-error" style="display: none;"></div>
+
+        <!-- Card Principal -->
+        <div class="ios-card fade-in" id="mainCard">
+            <div class="ios-card-content">
+                
+                <!-- Paso 1: Número de personas -->
+                <div id="seccionInicial">
+                        <h2 class="ios-title-3 mb-4">Número de Personas
+                        </h2>
+                        
+                        <div class="ios-form-group">
+                            <select class="ios-input ios-select" id="numeroPersonas" required>
+                                <option value="">Selecciona el número</option>
+                                <option value="2">2 </option>
+                                <option value="3">3 </option>
+                                <option value="4">4 </option>
+                                <option value="5">5 </option>
+                                <option value="6">6 </option>
+                                <option value="7">7 </option>
+                                <option value="8">8 </option>
+                                <option value="9">9 </option>
+                                <option value="10">10 </option>
+                                <option value="11">11 </option>
+                                <option value="12">12 </option>
+                                <option value="13">13 </option>
+                                <option value="14">14 </option>
+                                <option value="15">15 </option>
+                            </select>
+                            <div class="ios-helper-text">Mínimo 2 personas, máximo 15</div>
+                        </div>
+
+                        <button type="button" class="ios-button ios-button-primary w-100" onclick="handleStep1()">
+                            Siguiente →
+                        </button>
+                    </div>
+
+                    <!-- Paso 2: Ingresar nombres -->
+                    <div id="seccionNombres" style="display: none;">
+                        
+                        <h2 class="ios-title-3 mb-4">Introducir Nombres</h2>
+                        
+                        <div id="camposNombres"></div>
+                        
+                        
+
+                        <div class="mt-4">
+                            <button type="button" class="ios-button ios-button-secondary w-100 mb-3" onclick="showStep1()">
+                                ← Volver
+                            </button>
+                            <button type="button" class="ios-button ios-button-primary w-100" onclick="handleStep2()">
+                                Continuar con Montos →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Paso 3: Ingresar montos -->
+                    <div id="seccionMontos" style="display: none;">
+                        <h2 class="ios-title-3 mb-4">Monto aportado individualmente</h2>
+                        
+                        <div id="personasContainer"></div>
+
+                        <div class="mt-4">
+                            <button type="button" class="ios-button ios-button-secondary w-100 mb-3" onclick="showStep2()">
+                                ← Volver
+                            </button>
+                            <button type="button" class="ios-button ios-button-primary w-100" onclick="handleStep3()">
+                                Calcular Movimientos
+                            </button>
+                        </div>
+                    </div>
+            </div>
+        </div>
+
+        <!-- Resultados -->
+        <div class="ios-card fade-in" style="margin-top: 24px; display: none;" id="resultadosCard">
+            <div class="ios-card-content">
+  
+
+                <!-- Resumen General más compacto -->
+                <div class="resumen-general" id="resumenGeneral">
+                    <!-- Se llena dinámicamente -->
+                </div>
+
+                <!-- Transferencias -->
+                <div class="transfers-section" id="transferenciasSection">
+                    <!-- Se llena dinámicamente -->
+                </div>
+
+                <!-- Resumen Compacto de Balances -->
+                <h3 class="ios-headline mb-2">Resumen</h3>
+                <div id="balancesContainer">
+                    <!-- Se llena dinámicamente -->
+                </div>
+
+                <!-- Sección de Detalles Expandible -->
+                <div class="details-section">
+                    <div class="details-toggle" onclick="toggleDetails()">
+                        <span class="details-toggle-text">Ver Detalles Completos</span>
+                        <span class="details-toggle-icon">▼</span>
+                    </div>
+                    
+                    <div class="details-content" id="detailsContent">
+                        <!-- Se llena dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="text-center mt-4">
+                    <button type="button" class="ios-button ios-button-secondary mb-3" onclick="shareWhatsApp()">
+                        Ver Texto
+                    </button>
+                    <br>
+                    <button type="button" class="ios-button ios-button-secondary" style="font-size: 18px; padding: 14px 28px;" onclick="nuevaCalculacion()">
+                        Nueva Calculación
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para mostrar texto del resumen -->
+    <div id="whatsappModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>� Resumen de la Calculación</h3>
+                <button type="button" class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="text-sm text-gray-600 mb-3">Copia este texto y compártelo como desees:</p>
+                <textarea id="textoWhatsApp" readonly></textarea>
+                <div class="modal-actions">
+                    <button type="button" class="ios-button ios-button-primary" onclick="copyText()">
+                        Copiar Texto
+                    </button>
+                    <button type="button" class="ios-button ios-button-secondary" onclick="closeModal()">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
